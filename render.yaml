@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: restaurant-qr-pos-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: RESTAURANT_NAME
+        value: Spice Garden Bistro
+      - key: GOOGLE_REVIEW_URL
+        sync: false
+      - key: TAX_RATE_PERCENT
+        value: 5
+      - key: WHATSAPP_MODE
+        value: simulation
+      - key: OWNER_WHATSAPP_NUMBER
+        sync: false
